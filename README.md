@@ -74,3 +74,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Bucket metadata actor, object manifests, chunk store, upload session. Use explicit state owners and bounded typed messages.
+
+### Algorithm and implementation order
+Implement local object PUT/GET/DELETE with immutable checksummed chunks and atomic manifest publication. Add versioning and multipart staged uploads with explicit cleanup.
+
+### Executable acceptance workload
+Store synthetic binary objects, restart, verify checksums and version reads; crash during multipart completion, reject invalid range and stale upload.
+
+### Formal obligations
+Manifest references only durable verified chunks, atomic publish and no partial visible object. Document assumptions, model bounds and counterexamples; model evidence does not certify guest execution.
+
+### Benchmark
+Bytes/sec, range latency, metadata overhead. Pin workload, compiler/source SHAs, environment and actual runner; record raw measurements.
+
+### Delivery gates
+- Deterministic Atto fixture with independent oracle and negative tests.
+- Real guest integration and bounded-resource/failure tests, when authorized.
+- Formal checks and applicable backend parity; AOT/zero-guest-GC require measured evidence. Host-only and zero-step CI are not guest evidence.
+<!-- /atto-poc-implementation-v2 -->
